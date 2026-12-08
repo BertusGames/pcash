@@ -380,7 +380,7 @@
 
 <script>
 /* Paste your Apps Script web app /exec URL here before publishing. It can also be set in Settings. */
-const API_URL = 'PASTE_YOUR_EXEC_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzR41V8wIhpG82K7RCUEHhTZhBvRZvtChxS-0R1VCgepP22_NkANLtDjUwDCTmp0jRK/exec';
 
 // ==CORE START== (pure logic, no DOM – tested separately)
 const r2 = v => { const n = Math.round((Number(v) || 0) * 100) / 100; return Math.abs(n) < 0.005 ? 0 : n; };
@@ -1575,6 +1575,8 @@ OFF.persist();
 (async function start() {
   if (!/^https:\/\/script\.google\.com\//.test(S.api)) {
     try { const c = await (await fetch('config.json', { cache: 'no-store' })).json(); if (c && c.api) S.api = c.api; } catch (e) { }
+    if (!/^https:\/\/script\.google\.com\//.test(S.api)) S.api = API_URL;
+    store.set('api', S.api);
   }
   document.addEventListener('click', e => { if (e.target.id === 'goSet') { e.preventDefault(); show('settings'); } });
   if (S.pin && /^https:\/\/script\.google\.com\//.test(S.api)) {
