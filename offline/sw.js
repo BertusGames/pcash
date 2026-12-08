@@ -1,7 +1,7 @@
 /* PCash Vs IP – service worker: keeps the app files on the phone so it opens without signal.
  * Network first (so updates arrive), phone copy when there is no signal or it is too slow.
  * Never touches the Google Apps Script calls – those are handled by the app's outbox. */
-const CACHE = 'pcash-offline-v2';
+const CACHE = 'pcash-offline-v3';
 const SHELL = ['./', 'index.html', 'offline.js', 'pack.js', 'fill.js', 'template.xlsx', 'manifest.json', 'icon.svg', 'config.json'];
 const CDN = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
 
